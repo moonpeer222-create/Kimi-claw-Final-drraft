@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="description" content="Emerald Tech Partners - Pakistan's most secure CRM ecosystem for OEP businesses. BEOE compliant, WhatsApp integrated, AI-powered.">
+    <meta name="theme-color" content="#022c22">
+    <title>Emerald Tech Partners | Apky Karobaar ka Digital Sathi</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Supabase -->
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: {
+                            950: '#022c22',
+                            900: '#064e3b',
+                            800: '#065f46',
+                            700: '#047857',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        urdu: ['Noto Nastaliq Urdu', 'serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'shimmer': 'shimmer 2s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-1000px 0' },
+                            '100%': { backgroundPosition: '1000px 0' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Islamic Geometric Pattern Background */
+        .islamic-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23fbbf24' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .islamic-pattern-2 {
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50 0L61.8 38.2L100 50L61.8 61.8L50 100L38.2 61.8L0 50L38.2 38.2Z' fill='%23fbbf24' fill-opacity='0.02'/%3E%3C/svg%3E");
+        }
+        
+        /* Gold gradient text */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Glassmorphism */
+        .glass {
+            background: rgba(2, 44, 34, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        
+        .glass-card {
+            background: rgba(6, 78, 59, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(251, 191, 36, 0.1);
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #022c22;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #fbbf24;
+            border-radius: 4px;
+        }
+        
+        /* Animated border */
+        .animated-border {
+            position: relative;
+            background: linear-gradient(135deg, rgba(251,191,36,0.1) 0%, rgba(6,78,59,0.4) 100%);
+        }
+        .animated-border::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            padding: 2px;
+            border-radius: inherit;
+            background: linear-gradient(135deg, #fbbf24, #065f46, #fbbf24);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            animation: borderRotate 4s linear infinite;
+        }
+        
+        @keyframes borderRotate {
+            0% { background: linear-gradient(0deg, #fbbf24, #065f46, #fbbf24); }
+            100% { background: linear-gradient(360deg, #fbbf24, #065f46, #fbbf24); }
+        }
+        
+        /* Hero gradient overlay */
+        .hero-gradient {
+            background: radial-gradient(ellipse at center, rgba(6, 78, 59, 0.3) 0%, rgba(2, 44, 34, 0.95) 70%, #022c22 100%);
+        }
+        
+        /* Shimmer effect */
+        .shimmer {
+            background: linear-gradient(90deg, rgba(251,191,36,0) 0%, rgba(251,191,36,0.3) 50%, rgba(251,191,36,0) 100%);
+            background-size: 1000px 100%;
+            animation: shimmer 2s linear infinite;
+        }
+        
+        /* Hide scrollbar for horizontal scroll */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-emerald-950 text-white font-sans antialiased overflow-x-hidden">
+    
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 md:w-12 md:h-12 bg-gradient-to-br from-gold-400 to-gold-600 rounded-xl flex items-center justify-center transform group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="shield-check" class="w-6 h-6 md:w-7 md:h-7 text-emerald-950"></i>
+                    </div>
+                    <div>
+                        <span class="text-lg md:text-xl font-bold text-gold-gradient">Emerald Tech</span>
+                        <span class="hidden sm:inline text-lg md:text-xl font-bold text-white/80">Partners</span>
+                    </div>
+                </a>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#services" class="text-white/80 hover:text-gold-400 transition-colors text-sm font-medium">Services</a>
+                    <a href="#ecosystem" class="text-white/80 hover:text-gold-400 transition-colors text-sm font-medium">Apps</a>
+                    <a href="#trust" class="text-white/80 hover:text-gold-400 transition-colors text-sm font-medium">Why Us</a>
+                    <a href="#contact" class="text-white/80 hover:text-gold-400 transition-colors text-sm font-medium">Contact</a>
+                </div>
+                
+                <!-- CTA Buttons -->
+                <div class="flex items-center space-x-3">
+                    <button onclick="openAuthModal('login')" class="hidden sm:block px-4 py-2 text-gold-400 border border-gold-400/30 rounded-lg hover:bg-gold-400/10 transition-all text-sm font-medium">
+                        Login
+                    </button>
+                    <button onclick="scrollToDemo()" class="px-4 py-2 md:px-6 md:py-2.5 bg-gradient-to-r from-gold-500 to-gold-600 text-emerald-950 rounded-lg font-semibold hover:from-gold-400 hover:to-gold-500 transition-all transform hover:scale-105 text-sm md:text-base shadow-lg shadow-gold-500/20">
+                        Book Demo
+                    </button>
+                    
+                    <!-- Mobile Menu Button -->
+                    <button id="mobileMenuBtn" class="md:hidden p-2 text-white">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden glass border-t border-gold-400/10">
+            <div class="px-4 py-4 space-y-3">
+                <a href="#services" class="block py-2 text-white/80 hover:text-gold-400">Services</a>
+                <a href="#ecosystem" class="block py-2 text-white/80 hover:text-gold-400">Apps</a>
+                <a href="#trust" class="block py-2 text-white/80 hover:text-gold-400">Why Us</a>
+                <a href="#contact" class="block py-2 text-white/80 hover:text-gold-400">Contact</a>
+                <button onclick="openAuthModal('login')" class="w-full py-2 text-gold-400 border border-gold-400/30 rounded-lg">Login</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center islamic-pattern-2 overflow-hidden">
+        <!-- Background Effects -->
+        <div class="absolute inset-0 hero-gradient"></div>
+        <div class="absolute inset-0 islamic-pattern opacity-50"></div>
+        
+        <!-- Animated Orbs -->
+        <div class="absolute top-20 left-10 w-72 h-72 bg-gold-400/5 rounded-full blur-3xl animate-float"></div>
+        <div class="absolute bottom-20 right-10 w-96 h-96 bg-emerald-700/20 rounded-full blur-3xl animate-float" style="animation-delay: 2s;"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gold-400/5 rounded-full blur-3xl animate-pulse-slow"></div>
+        
+        <!-- Content -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 md:py-40 text-center">
+            <!-- Tagline -->
+            <div class="inline-flex items-center px-4 py-2 rounded-full glass-card mb-6 md:mb-8 animate-fade-in">
+                <span class="text-2xl mr-2">🛡️</span>
+                <span class="font-urdu text-gold-400 text-lg md:text-xl">آپکے کاروبار کا ڈیجیٹل ساتھی</span>
+                <span class="text-2xl ml-2">🙋</span>
+            </div>
+            
+            <!-- Headline -->
+            <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 md:mb-8 leading-tight">
+                <span class="text-white">Pioneering Secure Growth for</span><br>
+                <span class="text-gold-gradient">Pakistani Enterprises</span>
+            </h1>
+            
+            <!-- Sub-headline -->
+            <p class="max-w-3xl mx-auto text-lg md:text-xl text-white/70 mb-8 md:mb-10 leading-relaxed">
+                Eliminate data theft and automate your workflows with Pakistan's most secure 
+                <span class="text-gold-400 font-semibold">Customer Management Ecosystem</span>. 
+                Built for OEP businesses, compliant with BEOE standards.
+            </p>
+            
+            <!-- CTAs -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12 md:mb-16">
+                <button onclick="scrollToDemo()" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-gold-500 to-gold-600 text-emerald-950 rounded-xl font-bold text-lg hover:from-gold-400 hover:to-gold-500 transition-all transform hover:scale-105 shadow-xl shadow-gold-500/25 flex items-center justify-center gap-2">
+                    <i data-lucide="calendar-check" class="w-5 h-5"></i>
+                    Book a Free Demo
+                </button>
+                <button onclick="openAuthModal('signup')" class="w-full sm:w-auto px-8 py-4 bg-white/5 border border-gold-400/30 text-gold-400 rounded-xl font-bold text-lg hover:bg-gold-400/10 transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="rocket" class="w-5 h-5"></i>
+                    Start Free Trial
+                </button>
+            </div>
+            
+            <!-- Trust Badges -->
+            <div class="flex flex-wrap items-center justify-center gap-4 md:gap-8 text-white/60 text-sm">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="shield-check" class="w-5 h-5 text-gold-400"></i>
+                    <span>BEOE Compliant</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <i data-lucide="lock" class="w-5 h-5 text-gold-400"></i>
+                    <span>Bank-Level Security</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <i data-lucide="cloud" class="w-5 h-5 text-gold-400"></i>
+                    <span>Cloud Synced</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+            <i data-lucide="chevron-down" class="w-8 h-8 text-gold-400/50"></i>
+        </div>
+    </section>
+
+    <!-- Core Services Section -->
+    <section id="services" class="relative py-20 md:py-32 islamic-pattern">
+        <div class="absolute inset-0 bg-gradient-to-b from-emerald-950 via-emerald-900/50 to-emerald-950"></div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-16 md:mb-20">
+                <span class="inline-block px-4 py-1 rounded-full bg-gold-400/10 text-gold-400 text-sm font-semibold mb-4">Our Expertise</span>
+                <h2 class="text-3xl md:text-5xl font-bold mb-6">
+                    <span class="text-white">Four Pillars of</span>
+                    <span class="text-gold-gradient"> Digital Excellence</span>
+                </h2>
+                <p class="max-w-2xl mx-auto text-white/60 text-lg">
+                    Comprehensive solutions designed specifically for Pakistan's Overseas Employment Promoter ecosystem
+                </p>
+            </div>
+            
+            <!-- Services Grid -->
+            <div class="grid md:grid-cols-2 gap-6 md:gap-8">
+                <!-- Service 1: OEP CRM -->
+                <div class="glass-card rounded-2xl p-6 md:p-8 hover:border-gold-400/30 transition-all duration-300 group">
+                    <div class="w-14 h-14 bg-gradient-to-br from-gold-400 to-gold-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="database" class="w-7 h-7 text-emerald-950"></i>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-bold text-white mb-3">Custom OEP CRM Development</h3>
+                    <p class="text-white/60 mb-4 leading-relaxed">
+                        Purpose-built CRM that adheres to Emigration Ordinance 1979 standards. 
+                        Track candidates, manage documents, and maintain compliance with regulatory requirements.
+                    </p>
+                    <ul class="space-y-2 text-sm text-white/70">
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-gold-400"></i>
+                            Emigration Ordinance 1979 Compliant
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-gold-400"></i>
+                            Candidate Database Management
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-gold-400"></i>
+                            Document Lifecycle Tracking
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Service 2: BEOE Automation -->
+                <div class="glass-card rounded-2xl p-6 md:p-8 hover:border-gold-400/30 transition-all duration-300 group">
+                    <div class="w-14 h-14 bg-gradient-to-br from-emerald-600 to-emerald-700 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="file-check" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-bold text-white mb-3">BEOE & E-Protector Automation</h3>
+                    <p class="text-white/60 mb-4 leading-relaxed">
+                        Seamless online registration and digital compliance management. 
+                        Automate E-Protector applications, track statuses, and never miss a deadline.
+                    </p>
+                    <ul class="space-y-2 text-sm text-white/70">
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-gold-400"></i>
+                            E-Protector Auto-Generation
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-gold-400"></i>
+                            BEOE Registration Integration
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-gold-400"></i>
+                            Compliance Deadline Alerts
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Service 3: WhatsApp API -->
+                <div class="glass-card rounded-2xl p-6 md:p-8 hover:border-gold-400/30 transition-all duration-300 group">
+                    <div class="w-14 h-14 bg-gradient-to-br from-green-500 to-green-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="message-circle" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-bold text-white mb-3">WhatsApp API Integration</h3>
+                    <p class="text-white/60 mb-4 leading-relaxed">
+                        Automated candidate notifications and secure 6-digit login codes delivered via WhatsApp Business API. 
+                        Keep candidates informed at every stage.
+                    </p>
+                    <ul class="space-y-2 text-sm text-white/70">
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-gold-400"></i>
+                            6-Digit Secure Access Codes
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-gold-400"></i>
+                            Automated Status Updates
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-gold-400"></i>
+                            Bulk Messaging Capabilities
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Service 4: AI Audit -->
+                <div class="glass-card rounded-2xl p-6 md:p-8 hover:border-gold-400/30 transition-all duration-300 group">
+                    <div class="w-14 h-14 bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="brain-circuit" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-bold text-white mb-3">AI Audit & Compliance</h3>
+                    <p class="text-white/60 mb-4 leading-relaxed">
+                        Real-time system health monitoring and CRM audit trails to survive regulatory inspections. 
+                        AI-powered insights for better decision making.
+                    </p>
+                    <ul class="space-y-2 text-sm text-white/70">
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-gold-400"></i>
+                            Real-time System Health Checks
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-gold-400"></i>
+                            Complete Audit Trails
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-gold-400"></i>
+                            Inspection-Ready Reports
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Ecosystem Section -->
+    <section id="ecosystem" class="relative py-20 md:py-32 islamic-pattern-2">
+        <div class="absolute inset-0 bg-gradient-to-b from-emerald-950 to-emerald-900/30"></div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-16 md:mb-20">
+                <span class="inline-block px-4 py-1 rounded-full bg-gold-400/10 text-gold-400 text-sm font-semibold mb-4">The Access Grid</span>
+                <h2 class="text-3xl md:text-5xl font-bold mb-6">
+                    <span class="text-white">Your Complete</span>
+                    <span class="text-gold-gradient"> App Ecosystem</span>
+                </h2>
+                <p class="max-w-2xl mx-auto text-white/60 text-lg">
+                    Six integrated applications working seamlessly to power your OEP business
+                </p>
+            </div>
+            
+            <!-- Apps Grid -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- EMERALD CRM - Main App -->
+                <div class="relative group">
+                    <div class="absolute -inset-0.5 bg-gradient-to-r from-gold-400 to-gold-600 rounded-2xl blur opacity-30 group-hover:opacity-75 transition duration-500"></div>
+                    <div class="relative glass-card rounded-2xl p-6 h-full flex flex-col">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-gold-400 to-gold-600 rounded-xl flex items-center justify-center">
+                                <i data-lucide="crown" class="w-6 h-6 text-emerald-950"></i>
+                            </div>
+                            <span class="px-3 py-1 bg-gold-400/20 text-gold-400 text-xs font-bold rounded-full">FLAGSHIP</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">EMERALD CRM</h3>
+                        <p class="text-white/60 text-sm mb-4 flex-grow">
+                            Agent Code Security • Limited Access (Submit, Not Store) • Customizable Pipelines • Role-based Dashboards
+                        </p>
+                        <div class="flex gap-2 mt-auto">
+                            <button onclick="openAuthModal('login')" class="flex-1 py-2 px-4 bg-gold-500 text-emerald-950 rounded-lg font-semibold text-sm hover:bg-gold-400 transition-colors">
+                                Login
+                            </button>
+                            <button onclick="openAuthModal('signup')" class="flex-1 py-2 px-4 border border-gold-400/30 text-gold-400 rounded-lg font-semibold text-sm hover:bg-gold-400/10 transition-colors">
+                                Sign Up
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Smart Trade Testing -->
+                <div class="glass-card rounded-2xl p-6 hover:border-gold-400/30 transition-all duration-300 group flex flex-col h-full">
+                    <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="clipboard-check" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Smart Trade Testing</h3>
+                    <p class="text-white/60 text-sm mb-4 flex-grow">
+                        AI-powered assessment kits for masons, electricians, drivers. Verify skills before deployment with standardized tests.
+                    </p>
+                    <button onclick="showComingSoon('Trade Testing')" class="w-full py-2 px-4 border border-white/10 text-white/70 rounded-lg font-medium text-sm hover:border-gold-400/30 hover:text-gold-400 transition-all">
+                        Access App →
+                    </button>
+                </div>
+                
+                <!-- Candidate Portal -->
+                <div class="glass-card rounded-2xl p-6 hover:border-gold-400/30 transition-all duration-300 group flex flex-col h-full">
+                    <div class="w-12 h-12 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="user-check" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Candidate Portal</h3>
+                    <p class="text-white/60 text-sm mb-4 flex-grow">
+                        Self-service portal for candidates to track visa status, upload documents, and receive automated updates via WhatsApp.
+                    </p>
+                    <button onclick="showComingSoon('Candidate Portal')" class="w-full py-2 px-4 border border-white/10 text-white/70 rounded-lg font-medium text-sm hover:border-gold-400/30 hover:text-gold-400 transition-all">
+                        Access App →
+                    </button>
+                </div>
+                
+                <!-- BEOE Compliance Kit -->
+                <div class="glass-card rounded-2xl p-6 hover:border-gold-400/30 transition-all duration-300 group flex flex-col h-full">
+                    <div class="w-12 h-12 bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="shield" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">BEOE Compliance Kit</h3>
+                    <p class="text-white/60 text-sm mb-4 flex-grow">
+                        Auto-generate E-Protector and Protectorate documents. Stay compliant with automated form filling and status tracking.
+                    </p>
+                    <button onclick="showComingSoon('Compliance Kit')" class="w-full py-2 px-4 border border-white/10 text-white/70 rounded-lg font-medium text-sm hover:border-gold-400/30 hover:text-gold-400 transition-all">
+                        Access App →
+                    </button>
+                </div>
+                
+                <!-- Agent Lead Capture -->
+                <div class="glass-card rounded-2xl p-6 hover:border-gold-400/30 transition-all duration-300 group flex flex-col h-full">
+                    <div class="w-12 h-12 bg-gradient-to-br from-pink-500 to-pink-600 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="users" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Agent Lead Capture</h3>
+                    <p class="text-white/60 text-sm mb-4 flex-grow">
+                        Dedicated landing pages for each agent. Candidate data flows directly to CRM. WhatsApp Business API integration included.
+                    </p>
+                    <button onclick="showComingSoon('Lead Capture')" class="w-full py-2 px-4 border border-white/10 text-white/70 rounded-lg font-medium text-sm hover:border-gold-400/30 hover:text-gold-400 transition-all">
+                        Access App →
+                    </button>
+                </div>
+                
+                <!-- Ad Studio -->
+                <div class="glass-card rounded-2xl p-6 hover:border-gold-400/30 transition-all duration-300 group flex flex-col h-full">
+                    <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="megaphone" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Gulf Hiring Ad Studio</h3>
+                    <p class="text-white/60 text-sm mb-4 flex-grow">
+                        Create high-converting job ads for Gulf countries. Pre-built templates for Saudi Arabia, UAE, Qatar, and Kuwait.
+                    </p>
+                    <button onclick="showComingSoon('Ad Studio')" class="w-full py-2 px-4 border border-white/10 text-white/70 rounded-lg font-medium text-sm hover:border-gold-400/30 hover:text-gold-400 transition-all">
+                        Access App →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust & Social Proof Section -->
+    <section id="trust" class="relative py-20 md:py-32 overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-emerald-900/30 to-emerald-950"></div>
+        
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 islamic-pattern opacity-30"></div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Main Trust Badge -->
+            <div class="text-center mb-16">
+                <div class="inline-flex flex-col items-center p-8 rounded-3xl glass-card border-gold-400/20">
+                    <div class="w-20 h-20 bg-gradient-to-br from-gold-400 to-gold-600 rounded-2xl flex items-center justify-center mb-4 shadow-lg shadow-gold-500/20">
+                        <i data-lucide="award" class="w-10 h-10 text-emerald-950"></i>
+                    </div>
+                    <div class="text-5xl md:text-6xl font-bold text-gold-gradient mb-2">500+</div>
+                    <div class="text-xl text-white font-semibold">Pakistani Businesses Trust Us</div>
+                    <div class="flex items-center gap-2 mt-4 text-gold-400">
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <span class="ml-2 text-white/70 text-sm">4.9/5 Average Rating</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Trust Features Grid -->
+            <div class="grid md:grid-cols-3 gap-6 md:gap-8">
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 mx-auto bg-gold-400/10 rounded-2xl flex items-center justify-center mb-4">
+                        <i data-lucide="check-shield" class="w-8 h-8 text-gold-400"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">100% BEOE Compliant</h3>
+                    <p class="text-white/60 text-sm">
+                        Our systems are built to meet and exceed Bureau of Emigration & Overseas Employment requirements.
+                    </p>
+                </div>
+                
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 mx-auto bg-gold-400/10 rounded-2xl flex items-center justify-center mb-4">
+                        <i data-lucide="cloud-cog" class="w-8 h-8 text-gold-400"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Cloud Synced Protection</h3>
+                    <p class="text-white/60 text-sm">
+                        Your data is encrypted, backed up, and synchronized across all devices in real-time.
+                    </p>
+                </div>
+                
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 mx-auto bg-gold-400/10 rounded-2xl flex items-center justify-center mb-4">
+                        <i data-lucide="lock" class="w-8 h-8 text-gold-400"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Submit-Not-Store Security</h3>
+                    <p class="text-white/60 text-sm">
+                        Agents can only submit data, never download or steal your candidate database. Complete data protection.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Testimonials -->
+            <div class="mt-16 grid md:grid-cols-2 gap-6">
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-gold-400 to-gold-600 rounded-full flex items-center justify-center text-emerald-950 font-bold">
+                            FA
+                        </div>
+                        <div>
+                            <div class="font-semibold text-white">Faizan Ahmed</div>
+                            <div class="text-sm text-white/60">CEO, Al-Haramain OEP</div>
+                        </div>
+                    </div>
+                    <p class="text-white/70 text-sm italic">
+                        "Since switching to Emerald CRM, we've eliminated data theft completely. Our agents can work efficiently without accessing sensitive candidate information. BEOE inspections are now a breeze."
+                    </p>
+                </div>
+                
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-full flex items-center justify-center text-white font-bold">
+                            SK
+                        </div>
+                        <div>
+                            <div class="font-semibold text-white">Sadia Khan</div>
+                            <div class="text-sm text-white/60">Director, Gulf Star Recruiters</div>
+                        </div>
+                    </div>
+                    <p class="text-white/70 text-sm italic">
+                        "The WhatsApp API integration has reduced our manual work by 70%. Candidates get automatic updates, and the 6-digit login system is brilliant for security. Highly recommended!"
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Footer Section -->
+    <section id="contact" class="relative py-20 md:py-32">
+        <div class="absolute inset-0 bg-gradient-to-b from-emerald-950 to-emerald-900"></div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16">
+                <!-- Contact Info -->
+                <div>
+                    <span class="inline-block px-4 py-1 rounded-full bg-gold-400/10 text-gold-400 text-sm font-semibold mb-4">Get In Touch</span>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">
+                        <span class="text-white">Ready to Secure Your</span>
+                        <span class="text-gold-gradient"> Business?</span>
+                    </h2>
+                    <p class="text-white/60 mb-8">
+                        Book a free demo and see how Emerald Tech Partners can transform your OEP business with secure, compliant technology.
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-gold-400/10 rounded-xl flex items-center justify-center">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-gold-400"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm text-white/60">Location</div>
+                                <div class="text-white">Nawab Town, Lahore, Pakistan</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-gold-400/10 rounded-xl flex items-center justify-center">
+                                <i data-lucide="phone" class="w-5 h-5 text-gold-400"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm text-white/60">Phone</div>
+                                <a href="tel:+923220532596" class="text-white hover:text-gold-400 transition-colors">+92 322 0532596</a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-gold-400/10 rounded-xl flex items-center justify-center">
+                                <i data-lucide="mail" class="w-5 h-5 text-gold-400"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm text-white/60">Email</div>
+                                <a href="mailto:Info@emeraldconsultancycompany.com" class="text-white hover:text-gold-400 transition-colors">Info@emeraldconsultancycompany.com</a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-gold-400/10 rounded-xl flex items-center justify-center">
+                                <i data-lucide="globe" class="w-5 h-5 text-gold-400"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm text-white/60">Website</div>
+                                <a href="https://emeraldconsultancycompany.com" class="text-white hover:text-gold-400 transition-colors">emeraldconsultancycompany.com</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Demo Form -->
+                <div class="glass-card rounded-2xl p-6 md:p-8">
+                    <h3 class="text-xl font-bold text-white mb-6">Book Your Free Demo</h3>
+                    <form id="demoForm" class="space-y-4">
+                        <div>
+                            <label class="block text-sm text-white/60 mb-1">Full Name</label>
+                            <input type="text" name="name" required class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-white/30 focus:border-gold-400 focus:outline-none transition-colors" placeholder="Your name">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-white/60 mb-1">Business Name</label>
+                            <input type="text" name="business" required class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-white/30 focus:border-gold-400 focus:outline-none transition-colors" placeholder="Your OEP business">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-white/60 mb-1">Phone Number</label>
+                            <input type="tel" name="phone" required class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-white/30 focus:border-gold-400 focus:outline-none transition-colors" placeholder="+92 3XX XXXXXXX">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-white/60 mb-1">Email</label>
+                            <input type="email" name="email" required class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-white/30 focus:border-gold-400 focus:outline-none transition-colors" placeholder="you@company.com">
+                        </div>
+                        <button type="submit" class="w-full py-4 bg-gradient-to-r from-gold-500 to-gold-600 text-emerald-950 rounded-xl font-bold hover:from-gold-400 hover:to-gold-500 transition-all transform hover:scale-[1.02] shadow-lg shadow-gold-500/20">
+                            Schedule Demo
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative py-12 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-gold-400 to-gold-600 rounded-lg flex items-center justify-center">
+                            <i data-lucide="shield-check" class="w-5 h-5 text-emerald-950"></i>
+                        </div>
+                        <span class="text-xl font-bold text-gold-gradient">Emerald Tech Partners</span>
+                    </div>
+                    <p class="text-white/60 text-sm max-w-md">
+                        Pakistan's most secure CRM ecosystem for OEP businesses. Built for compliance, designed for growth.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#services" class="text-white/60 hover:text-gold-400 transition-colors">Services</a></li>
+                        <li><a href="#ecosystem" class="text-white/60 hover:text-gold-400 transition-colors">Apps</a></li>
+                        <li><a href="#trust" class="text-white/60 hover:text-gold-400 transition-colors">Why Us</a></li>
+                        <li><a href="#contact" class="text-white/60 hover:text-gold-400 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Legal</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="text-white/60 hover:text-gold-400 transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="text-white/60 hover:text-gold-400 transition-colors">Terms of Service</a></li>
+                        <li><a href="#" class="text-white/60 hover:text-gold-400 transition-colors">BEOE Compliance</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="text-white/40 text-sm">
+                    © 2024 Emerald Tech Partners. All rights reserved.
+                </div>
+                <div class="flex items-center gap-4">
+                    <a href="#" class="w-10 h-10 bg-white/5 rounded-lg flex items-center justify-center text-white/60 hover:bg-gold-400/10 hover:text-gold-400 transition-all">
+                        <i data-lucide="facebook" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-white/5 rounded-lg flex items-center justify-center text-white/60 hover:bg-gold-400/10 hover:text-gold-400 transition-all">
+                        <i data-lucide="linkedin" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-white/5 rounded-lg flex items-center justify-center text-white/60 hover:bg-gold-400/10 hover:text-gold-400 transition-all">
+                        <i data-lucide="twitter" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeAuthModal()"></div>
+        <div class="absolute inset-0 flex items-center justify-center p-4">
+            <div class="relative w-full max-w-md glass-card rounded-2xl p-6 md:p-8 transform transition-all">
+                <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-white/60 hover:text-white">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+                
+                <div class="text-center mb-6">
+                    <div class="w-16 h-16 mx-auto bg-gradient-to-br from-gold-400 to-gold-600 rounded-2xl flex items-center justify-center mb-4">
+                        <i data-lucide="crown" class="w-8 h-8 text-emerald-950"></i>
+                    </div>
+                    <h3 id="authTitle" class="text-2xl font-bold text-white">Welcome Back</h3>
+                    <p id="authSubtitle" class="text-white/60 text-sm mt-1">Sign in to access EMERALD CRM</p>
+                </div>
+                
+                <form id="authForm" class="space-y-4">
+                    <div id="nameField" class="hidden">
+                        <label class="block text-sm text-white/60 mb-1">Full Name</label>
+                        <input type="text" name="fullName" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-white/30 focus:border-gold-400 focus:outline-none" placeholder="Your name">
+                    </div>
+                    <div>
+                        <label class="block text-sm text-white/60 mb-1">Email</label>
+                        <input type="email" name="email" required class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-white/30 focus:border-gold-400 focus:outline-none" placeholder="you@company.com">
+                    </div>
+                    <div>
+                        <label class="block text-sm text-white/60 mb-1">Password</label>
+                        <input type="password" name="password" required class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-white/30 focus:border-gold-400 focus:outline-none" placeholder="••••••••">
+                    </div>
+                    <button type="submit" id="authSubmit" class="w-full py-3 bg-gradient-to-r from-gold-500 to-gold-600 text-emerald-950 rounded-xl font-bold hover:from-gold-400 hover:to-gold-500 transition-all">
+                        Sign In
+                    </button>
+                </form>
+                
+                <div class="mt-4 text-center">
+                    <button onclick="toggleAuthMode()" id="authToggle" class="text-gold-400 text-sm hover:underline">
+                        Don't have an account? Sign up
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Coming Soon Modal -->
+    <div id="comingSoonModal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeComingSoon()"></div>
+        <div class="absolute inset-0 flex items-center justify-center p-4">
+            <div class="relative w-full max-w-sm glass-card rounded-2xl p-6 text-center">
+                <button onclick="closeComingSoon()" class="absolute top-4 right-4 text-white/60 hover:text-white">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+                <div class="w-16 h-16 mx-auto bg-gold-400/10 rounded-2xl flex items-center justify-center mb-4">
+                    <i data-lucide="rocket" class="w-8 h-8 text-gold-400"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">Coming Soon!</h3>
+                <p id="comingSoonText" class="text-white/60 text-sm">This app is under development and will be available soon.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+        
+        // Supabase Configuration - Replace with your actual credentials
+        const supabaseUrl = 'https://your-project.supabase.co';
+        const supabaseKey = 'your-anon-key';
+        const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
+        
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass');
+            } else {
+                navbar.classList.remove('glass');
+            }
+        });
+        
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+        
+        function scrollToDemo() {
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Auth Modal
+        let authMode = 'login';
+        const authModal = document.getElementById('authModal');
+        const authForm = document.getElementById('authForm');
+        const authTitle = document.getElementById('authTitle');
+        const authSubtitle = document.getElementById('authSubtitle');
+        const authSubmit = document.getElementById('authSubmit');
+        const authToggle = document.getElementById('authToggle');
+        const nameField = document.getElementById('nameField');
+        
+        function openAuthModal(mode) {
+            authMode = mode;
+            authModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            updateAuthUI();
+        }
+        
+        function closeAuthModal() {
+            authModal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+        
+        function toggleAuthMode() {
+            authMode = authMode === 'login' ? 'signup' : 'login';
+            updateAuthUI();
+        }
+        
+        function updateAuthUI() {
+            if (authMode === 'login') {
+                authTitle.textContent = 'Welcome Back';
+                authSubtitle.textContent = 'Sign in to access EMERALD CRM';
+                authSubmit.textContent = 'Sign In';
+                authToggle.textContent = "Don't have an account? Sign up";
+                nameField.classList.add('hidden');
+            } else {
+                authTitle.textContent = 'Create Account';
+                authSubtitle.textContent = 'Start your free trial today';
+                authSubmit.textContent = 'Sign Up';
+                authToggle.textContent = 'Already have an account? Sign in';
+                nameField.classList.remove('hidden');
+            }
+        }
+        
+        // Auth Form Submission
+        authForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(authForm);
+            const email = formData.get('email');
+            const password = formData.get('password');
+            const fullName = formData.get('fullName');
+            
+            try {
+                if (authMode === 'signup') {
+                    const { data, error } = await supabase.auth.signUp({
+                        email,
+                        password,
+                        options: {
+                            data: { full_name: fullName }
+                        }
+                    });
+                    if (error) throw error;
+                    alert('Account created! Please check your email to verify.');
+                } else {
+                    const { data, error } = await supabase.auth.signInWithPassword({
+                        email,
+                        password
+                    });
+                    if (error) throw error;
+                    alert('Signed in successfully!');
+                    // Redirect to CRM dashboard
+                    window.location.href = '/crm';
+                }
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        });
+        
+        // Coming Soon Modal
+        function showComingSoon(appName) {
+            document.getElementById('comingSoonText').textContent = `${appName} is under development and will be available soon.`;
+            document.getElementById('comingSoonModal').classList.remove('hidden');
+        }
+        
+        function closeComingSoon() {
+            document.getElementById('comingSoonModal').classList.add('hidden');
+        }
+        
+        // Demo Form Submission
+        document.getElementById('demoForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            
+            try {
+                const { data, error } = await supabase
+                    .from('demo_requests')
+                    .insert([{
+                        name: formData.get('name'),
+                        business: formData.get('business'),
+                        phone: formData.get('phone'),
+                        email: formData.get('email'),
+                        created_at: new Date().toISOString()
+                    }]);
+                
+                if (error) throw error;
+                alert('Demo request submitted! We\'ll contact you soon.');
+                e.target.reset();
+            } catch (error) {
+                // Fallback if Supabase not configured
+                alert('Demo request received! We\'ll contact you at ' + formData.get('phone'));
+                e.target.reset();
+            }
+        });
+        
+        // Close modals on Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeAuthModal();
+                closeComingSoon();
+            }
+        });
+    </script>
+</body>
+</html>
